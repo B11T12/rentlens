@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RentLens: Toronto apartment building records, sourced</title>
+<meta name="description" content="RentLens lets Toronto renters browse City of Toronto RentSafeTO building evaluations, score history and same-listed-manager links, with sources shown.">
+<link rel="preconnect" href="https://rsms.me">
+<link rel="stylesheet" href="https://rsms.me/inter/inter.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav-wrap">
+  <nav class="nav" aria-label="Primary">
+    <a class="logo" href="#top" aria-label="RentLens home">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="8" y="8.5" width="5" height="5" rx="1" fill="currentColor"/></svg>
+      RentLens
+    </a>
+    <ul class="tabs">
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#limits">Data &amp; limits</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <a class="btn btn-solid" href="https://rentlens-pi.vercel.app/">Open dashboard</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-copy">
+    <p class="eyebrow">Toronto · RentSafeTO records</p>
+    <h1>Check a building's city evaluation record before you sign.</h1>
+    <p class="lede">RentLens is a browser for City of Toronto apartment building evaluations: the latest score, how it changed over time, nearby buildings, and which other buildings list the same manager. Every figure links to its open-data source.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-solid btn-lg" href="https://rentlens-pi.vercel.app/">Open dashboard</a>
+      <a class="btn btn-ghost btn-lg" href="#how">See how it works</a>
+    </div>
+  </div>
+
+  <div class="product" aria-labelledby="map-title">
+    <div class="product-head">
+      <div>
+        <p class="tag">Recorded example · static</p>
+        <h2 id="map-title">Near Gerrard &amp; Jarvis</h2>
+      </div>
+      <button class="btn btn-small" type="button" id="map-reset">Reset</button>
+    </div>
+    <div class="map-shell">
+      <div id="map" role="region" aria-label="Street map of the Gerrard and Jarvis area with four building markers. Tab to a marker; Enter or Space opens details; Escape closes."></div>
+      <div class="preview" id="preview" aria-live="polite"></div>
+    </div>
+    <p class="map-note"><strong>4 of 42 buildings within 450 m of Gerrard &amp; Jarvis.</strong> City records as of 5 Dec 2026; not a live search.</p>
+    <ul class="chips" aria-label="Example buildings">
+      <!-- filled by app.js -->
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="how" aria-labelledby="how-title">
+  <div class="section-head">
+    <p class="eyebrow">How it works</p>
+    <h2 id="how-title">Three ways to read a building's record</h2>
+    <p class="sub">Short recorded walkthroughs. They play once; pause, step or replay at any time.</p>
+  </div>
+
+  <div class="walks">
+    <article class="walk" data-walk="map" aria-labelledby="w1">
+      <div class="stage stage-map" aria-hidden="true">
+        <div class="sm-ring"></div>
+        <span class="sm-pin"></span>
+        <span class="sm-dot" style="--x:38%;--y:62%"></span>
+        <span class="sm-dot" style="--x:18%;--y:44%"></span>
+        <span class="sm-dot" style="--x:76%;--y:22%"></span>
+        <span class="sm-dot" style="--x:63%;--y:72%"></span>
+        <div class="sm-list"><b>4 of 42</b> within 450 m</div>
+      </div>
+      <h3 id="w1">Map query</h3>
+      <p class="step-text" aria-live="polite"></p>
+      <div class="controls"></div>
+      <script type="application/json">["Start from an intersection: Gerrard & Jarvis.","Draw a 450 m context radius around it.","Buildings with city records appear inside it.","The list shows what was matched, and how many."]</script>
+    </article>
+
+    <article class="walk" data-walk="history" aria-labelledby="w2">
+      <div class="stage stage-history" aria-hidden="true">
+        <figure class="sh-photo"><img src="assets/55-triller-ave-march-2026.jpg" alt="" width="960" height="1280" loading="lazy"><figcaption>Photo: Mar 2026</figcaption></figure>
+        <div class="sh-chart">
+          <div class="sh-bar" style="--h:87%"><span>87</span><small>12 Jul 2024</small></div>
+          <div class="sh-bar sh-bar-2" style="--h:95%"><span>95</span><small>10 Nov 2026</small></div>
+          <p class="sh-elev">Elevator 3/3 · both evaluations</p>
+        </div>
+      </div>
+      <h3 id="w2">Score history</h3>
+      <p class="step-text" aria-live="polite"></p>
+      <div class="controls"></div>
+      <script type="application/json">["Open 55 Triller Ave.","Evaluation on 12 Jul 2024: score 87.","Evaluation on 10 Nov 2026: score 95.","Elevator category 3/3 in both. The photo is from March 2026, a separate date."]</script>
+    </article>
+
+    <article class="walk" data-walk="manager" aria-labelledby="w3">
+      <div class="stage stage-manager" aria-hidden="true">
+        <svg class="sg-lines" viewBox="0 0 300 180" preserveAspectRatio="none"><path d="M150 90 L60 40"/><path d="M150 90 L60 140"/><path d="M150 90 L250 90"/></svg>
+        <span class="sg-node sg-mgr">Listed manager</span>
+        <span class="sg-node sg-a" style="--x:20%;--y:22%">Building A</span>
+        <span class="sg-node sg-b" style="--x:20%;--y:78%">Building B</span>
+        <span class="sg-node sg-c" style="--x:83%;--y:50%">Building C</span>
+        <p class="sg-note">Illustrative labels</p>
+      </div>
+      <h3 id="w3">Same listed manager</h3>
+      <p class="step-text" aria-live="polite"></p>
+      <div class="controls"></div>
+      <script type="application/json">["Each city record lists a property manager.","RentLens groups buildings where that listed name matches.","Follow the link to compare their records side by side.","A shared listed manager is not proof of ownership."]</script>
+    </article>
+  </div>
+</section>
+
+<section class="section explain" aria-labelledby="explain-title">
+  <h2 id="explain-title" class="visually-hidden">What the records mean</h2>
+  <div class="grid-4">
+    <div><h3>What RentSafeTO records</h3><p>City inspectors evaluate the <strong>common areas</strong> of apartment buildings with three or more storeys and ten or more units: lobbies, hallways, laundry rooms, elevators, grounds. Individual units are not evaluated.</p></div>
+    <div><h3>Evaluation &amp; score history</h3><p>Each evaluation produces a score out of 100 and a band such as <em>Needs Improvement</em> or <em>Satisfactory</em>. RentLens keeps every evaluation date, so you can see direction, not just the latest number.</p></div>
+    <div><h3>Same-listed-manager links</h3><p>Buildings are linked when their records list the same manager name. That is a reading of the city record, <strong>not proof of ownership</strong> or of common control.</p></div>
+    <div><h3>What 450 m means</h3><p>A walking-distance radius around a point you choose, for context about the block. Distances are straight-line from the search point to the building's recorded location.</p></div>
+  </div>
+</section>
+
+<section class="limits" id="limits" aria-labelledby="limits-title">
+  <div class="limits-inner">
+    <div>
+      <p class="eyebrow">Data &amp; limits</p>
+      <h2 id="limits-title">What RentLens is not</h2>
+      <p>RentLens shows City of Toronto open data, as published. Read it as one input, alongside a viewing and your own questions.</p>
+    </div>
+    <ul class="nots">
+      <li>Not a safety rating or a recommendation.</li>
+      <li>No unit-level conditions, rents or availability.</li>
+      <li>No eviction, complaint or work-order history.</li>
+      <li>No elevator breakdown history; the elevator figure is the evaluation category only.</li>
+      <li>No heat or HVAC sensor integration.</li>
+      <li>Not legal advice. For tenant rights, contact the Landlord and Tenant Board or a legal clinic.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section faq" id="faq" aria-labelledby="faq-title">
+  <h2 id="faq-title">FAQ</h2>
+  <details><summary>Where does the data come from?</summary><p>The City of Toronto Open Data portal's Apartment Building Evaluations (RentSafeTO) dataset, under the Open Government Licence – Toronto. Building positions on this page come from OpenStreetMap.</p></details>
+  <details><summary>How current is it?</summary><p>The examples on this page reflect city records as of 5 Dec 2026. The dashboard shows the snapshot date it was built from; it is not updated in real time.</p></details>
+  <details><summary>Is the map on this page searching live?</summary><p>No. The four buildings above are a recorded, static example. Use the dashboard to look up other addresses.</p></details>
+  <details><summary>A score went up. Is the building better now?</summary><p>It means the common areas scored higher at that evaluation. It says nothing about individual units, and conditions can change between evaluations.</p></details>
+</section>
+
+<section class="cta" aria-labelledby="cta-title">
+  <h2 id="cta-title">Look up a building's record.</h2>
+  <p>Open the dashboard, enter an address or intersection, and read the source for every number.</p>
+  <a class="btn btn-solid btn-lg" href="https://rentlens-pi.vercel.app/">Open dashboard</a>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <p><strong>RentLens</strong> is an independent project. It is not affiliated with or endorsed by the City of Toronto.</p>
+    <p>Building evaluation data: City of Toronto, <a href="https://open.toronto.ca/dataset/apartment-building-evaluation/">Apartment Building Evaluations</a>, contains information licensed under the <a href="https://open.toronto.ca/open-data-licence/">Open Government Licence – Toronto</a>.</p>
+    <p>Map data and building positions © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). Map tiles: OpenStreetMap.</p>
+    <p>Photo of 55 Triller Ave (March 2026) by <a href="https://commons.wikimedia.org/wiki/User:Qviri">Qviri</a>, <a href="https://commons.wikimedia.org/wiki/File:55_Triller_Avenue_seen_from_Callender_parking_lot,_March_2026.jpg">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Resized and cropped on this page; the adapted image is shared under the same licence.</p>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="app.js"></script>
+</body>
+</html>
