@@ -109,7 +109,7 @@ h1 { font-size: clamp(36px, 5vw, 60px); font-weight: 750; letter-spacing: -0.035
 .walk h3 { font-size: 18px; margin: 16px 4px 4px; }
 .step-text { color: var(--ink-2); font-size: 14px; min-height: 3.2em; margin: 0 4px 12px; }
 .stage { position: relative; height: 200px; border-radius: 12px; background: var(--paper); overflow: hidden; }
-.stage * { transition: opacity .35s var(--ease), transform .35s var(--ease), height .35s var(--ease); }
+.stage * { transition: opacity .35s var(--ease), transform .35s var(--ease); }
 .controls { display: flex; align-items: center; gap: 6px; margin-top: auto; padding: 0 4px; }
 .controls button { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--card); cursor: pointer; font-size: 15px; color: var(--ink); }
 .controls button:hover { border-color: var(--ink); }
@@ -135,11 +135,11 @@ h1 { font-size: clamp(36px, 5vw, 60px); font-weight: 750; letter-spacing: -0.035
 .sh-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .sh-photo figcaption { position: absolute; left: 4px; bottom: 4px; font-size: 10px; background: rgb(0 0 0 / .65); color: #fff; padding: 1px 5px; border-radius: 4px; }
 .sh-chart { position: relative; display: flex; gap: 14px; align-items: end; padding: 0 6px 34px; }
-.sh-bar { position: relative; flex: 1; height: 0; background: var(--accent); border-radius: 6px 6px 2px 2px; }
+.sh-bar { position: relative; flex: 1; height: calc(var(--h) * .7); transform: scaleY(0); transform-origin: bottom; background: var(--accent); border-radius: 6px 6px 2px 2px; }
 .sh-bar span { position: absolute; top: -22px; left: 0; right: 0; text-align: center; font-weight: 700; font-size: 14px; opacity: 0; }
 .sh-bar small { position: absolute; bottom: -20px; left: 0; right: 0; text-align: center; font-size: 10.5px; color: var(--muted); white-space: nowrap; opacity: 0; }
 .sh-elev { position: absolute; right: 0; top: 0; margin: 0; font-size: 11px; color: var(--ink-2); background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; opacity: 0; }
-[data-step="2"] .sh-bar:first-child, [data-step="3"] .sh-bar, [data-step="4"] .sh-bar { height: calc(var(--h) * .7); }
+[data-step="2"] .sh-bar:first-child, [data-step="3"] .sh-bar, [data-step="4"] .sh-bar { transform: none; }
 [data-step="2"] .sh-bar:first-child *, [data-step="3"] .sh-bar *, [data-step="4"] .sh-bar * { opacity: 1; }
 [data-step="4"] .sh-elev { opacity: 1; }
 
